@@ -1,0 +1,94 @@
+/* Interactive Divisional Maps Bangladesh: the map. Colours come from the
+   custom properties set on each map, so several maps can differ. */
+
+.idm-map {
+	position: relative;
+	width: 100%;
+	margin-inline: auto;
+	line-height: 0;
+}
+
+.idm-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.idm-shadow { fill: #000; }
+.idm-river { fill: var(--idm-river, #787878); }
+
+.idm-land path {
+	fill: var(--idm-fill, var(--idm-land, #367445));
+	stroke: var(--idm-border, #fff);
+	stroke-width: 0.75;
+	stroke-linejoin: round;
+	transition: fill 0.15s ease-in-out;
+}
+
+.idm-label { fill: var(--idm-label, #fff); }
+
+text.idm-label {
+	font-family: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+.idm-pin path { fill: var(--idm-pin, #fff); }
+.idm-pin .idm-pin-dot { fill: var(--idm-pin-dot, #d5d5d5); }
+
+.idm-label,
+.idm-pin { pointer-events: none; }
+
+.idm-division:hover .idm-land path,
+.idm-division:focus-visible .idm-land path { fill: var(--idm-hover, #9a1515); }
+
+.idm-division.is-active .idm-land path { fill: var(--idm-active, var(--idm-hover, #9a1515)); }
+
+a.idm-division { cursor: pointer; outline: none; }
+
+a.idm-division:focus-visible .idm-land path {
+	stroke: var(--idm-focus, #000);
+	stroke-width: 2.5;
+}
+
+/* Preview and switches */
+.idm-labels-bn .idm-label-en,
+.idm-labels-en .idm-label-bn,
+.idm-labels-none .idm-label,
+.idm-no-pins .idm-pin,
+.idm-no-shadow .idm-shadow { display: none; }
+
+.idm-no-shadow .idm-label,
+.idm-no-shadow .idm-pin { filter: none; }
+
+/* Tooltip */
+.idm-tooltip {
+	position: absolute;
+	z-index: 10;
+	max-width: 240px;
+	padding: 6px 10px;
+	color: #fff;
+	font-size: 14px;
+	line-height: 1.4;
+	background: rgba(17, 24, 39, 0.92);
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	pointer-events: none;
+	transform: translate(-50%, calc(-100% - 12px));
+	white-space: normal;
+}
+
+.idm-tooltip[hidden] { display: none; }
+.idm-tooltip strong { display: block; }
+.idm-tooltip span { display: block; opacity: 0.85; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.idm-land path { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.idm-land path { stroke: CanvasText; }
+	a.idm-division:focus-visible .idm-land path { stroke: Highlight; }
+}

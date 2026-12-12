@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "interactive-divisional-maps-bd/map",
+	"title": "Bangladesh Map",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "An interactive map of Bangladesh with 8 clickable divisions.",
+	"keywords": [ "bangladesh", "map", "division", "বাংলাদেশ", "মানচিত্র" ],
+	"textdomain": "interactive-divisional-maps-bangladesh",
+	"attributes": {
+		"preset": { "type": "string", "default": "" },
+		"landColor": { "type": "string", "default": "" },
+		"hoverColor": { "type": "string", "default": "" },
+		"activeColor": { "type": "string", "default": "" },
+		"riverColor": { "type": "string", "default": "" },
+		"borderColor": { "type": "string", "default": "" },
+		"labelColor": { "type": "string", "default": "" },
+		"pinColor": { "type": "string", "default": "" },
+		"labels": { "type": "string", "default": "" },
+		"pins": { "type": "string", "default": "" },
+		"shadow": { "type": "string", "default": "" },
+		"tooltip": { "type": "string", "default": "" },
+		"newTab": { "type": "string", "default": "" },
+		"autoActive": { "type": "string", "default": "" },
+		"active": { "type": "string", "default": "" },
+		"maxWidth": { "type": "number", "default": 0 },
+		"links": { "type": "object", "default": {} },
+		"divisionColors": { "type": "object", "default": {} }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "idm-bd-block",
+	"style": "idm-bd-map",
+	"viewScript": "idm-bd-map"
+}

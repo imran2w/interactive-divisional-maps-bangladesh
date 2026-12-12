@@ -1,0 +1,58 @@
+/* Interactive Divisional Maps Bangladesh: settings page. */
+
+.idm-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.idm-main h2 { margin-top: 28px; }
+.idm-main h2:first-of-type { margin-top: 16px; }
+.idm-sidebar { padding-top: 16px; }
+.idm-sidebar .postbox { margin-bottom: 20px; min-width: 0; }
+.idm-box-title { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.4; border-bottom: 1px solid #c3c4c7; }
+
+#idm-preview .idm-map { max-width: 300px; }
+
+/* Divisions table */
+.idm-divisions { max-width: 960px; margin-top: 10px; }
+.idm-divisions th[scope="row"] { width: 9em; font-weight: 600; white-space: nowrap; }
+.idm-divisions .idm-bn { display: block; font-weight: 400; color: #646970; }
+.idm-divisions td { vertical-align: middle; }
+.idm-divisions .idm-link,
+.idm-divisions .idm-tooltip-text { width: 100%; }
+.idm-divisions td:nth-child(3) { width: 1%; white-space: nowrap; }
+.idm-divisions .wp-picker-container .wp-color-result.button { margin: 0; }
+
+/* Colours */
+.idm-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 14px; }
+.idm-presets-label { margin-right: 4px; color: #50575e; }
+.idm-preset.button { display: inline-flex; align-items: center; gap: 6px; }
+.idm-swatch { display: inline-block; width: 12px; height: 12px; margin-right: -4px; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 50%; }
+.idm-swatch + .idm-swatch { margin-right: 2px; }
+.idm-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 18px; max-width: 960px; }
+.idm-color label { display: block; margin-bottom: 4px; font-weight: 600; }
+.idm-color .wp-picker-holder { position: absolute; z-index: 20; }
+
+.form-table td fieldset label.idm-choice,
+.idm-choice { display: block; margin: 0 0 6px !important; line-height: 1.6; }
+
+/* Sidebar boxes */
+.idm-shortcodes { margin: 6px 0 8px; }
+.idm-shortcodes li { margin-bottom: 4px; }
+.idm-shortcodes code { overflow-wrap: anywhere; }
+.idm-more-plugins { margin: 0; }
+.idm-more-plugins li { margin-bottom: 10px; }
+.idm-credits { display: flex; gap: 12px; align-items: flex-start; }
+.idm-credits p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.idm-credits-avatar { text-decoration: none; flex: none; }
+.idm-credits-avatar .dashicons { font-size: 48px; width: 48px; height: 48px; color: #8c8f94; }
+.idm-credits-links { display: flex; gap: 10px; }
+.idm-credits-links a { text-decoration: none; }
+
+@media (max-width: 1180px) {
+	.idm-layout { grid-template-columns: minmax(0, 1fr); }
+	.idm-sidebar { padding-top: 0; }
+}
+
+@media (max-width: 782px) {
+	.idm-divisions thead { display: none; }
+	.idm-divisions tr { display: block; padding: 8px 0; }
+	.idm-divisions th[scope="row"],
+	.idm-divisions td { display: block; width: auto !important; padding: 4px 10px; }
+}
